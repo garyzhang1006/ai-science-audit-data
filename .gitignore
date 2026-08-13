@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/corpus/
+data/inject/
+data/out/
+*.log

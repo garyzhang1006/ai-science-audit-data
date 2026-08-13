@@ -1,0 +1,1973 @@
+{
+  "run": {
+    "date": "2026-08-13",
+    "corpus": {
+      "n": 58907,
+      "by_source": {
+        "arxiv": 26907,
+        "pubmed": 32000
+      },
+      "year_range": [
+        2010,
+        2025
+      ],
+      "n_2024": 4000
+    },
+    "injection": {
+      "n_edits": 4500,
+      "n_mixtures": 45,
+      "n_llm_reference": 1500,
+      "models": [
+        "Qwen/Qwen2.5-7B-Instruct",
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "microsoft/Phi-3.5-mini-instruct"
+      ],
+      "providers": 3,
+      "absent": "meta-llama/Llama-3.1-8B-Instruct (gated, no HF token)"
+    }
+  },
+  "spread": {
+    "rows": [
+      {
+        "stratum": "all",
+        "family": "excess",
+        "pi": 0.24017204381205848,
+        "pct": 24.017
+      },
+      {
+        "stratum": "all",
+        "family": "distmle",
+        "pi": 0.25,
+        "pct": 25.0
+      },
+      {
+        "stratum": "all",
+        "family": "focal",
+        "pi": 0.24725,
+        "pct": 24.725
+      },
+      {
+        "stratum": "biomed",
+        "family": "excess",
+        "pi": 0.15853446810753036,
+        "pct": 15.853
+      },
+      {
+        "stratum": "biomed",
+        "family": "distmle",
+        "pi": 0.145,
+        "pct": 14.5
+      },
+      {
+        "stratum": "biomed",
+        "family": "focal",
+        "pi": 0.18,
+        "pct": 18.0
+      },
+      {
+        "stratum": "cs",
+        "family": "excess",
+        "pi": 0.353981458109684,
+        "pct": 35.398
+      },
+      {
+        "stratum": "cs",
+        "family": "distmle",
+        "pi": 0.365,
+        "pct": 36.5
+      },
+      {
+        "stratum": "cs",
+        "family": "focal",
+        "pi": 0.3145,
+        "pct": 31.45
+      }
+    ],
+    "pp": {
+      "all": 0.98,
+      "biomed": 3.5,
+      "cs": 5.05
+    },
+    "spread_pp_all": 1.0
+  },
+  "ablation": {
+    "rows": [
+      {
+        "family": "excess",
+        "vocabulary": "builtin",
+        "baseline": "2013-2021",
+        "pi": 0.24017204381205848,
+        "degenerate": false
+      },
+      {
+        "family": "excess",
+        "vocabulary": "builtin",
+        "baseline": "2015-2019",
+        "pi": 0.2504645810960414,
+        "degenerate": false
+      },
+      {
+        "family": "excess",
+        "vocabulary": "builtin",
+        "baseline": "2010-2021",
+        "pi": 0.24548225639381113,
+        "degenerate": false
+      },
+      {
+        "family": "excess",
+        "vocabulary": "kobak",
+        "baseline": "2013-2021",
+        "pi": 0.16717107218549151,
+        "degenerate": false
+      },
+      {
+        "family": "excess",
+        "vocabulary": "kobak",
+        "baseline": "2015-2019",
+        "pi": 0.2318936487180168,
+        "degenerate": false
+      },
+      {
+        "family": "excess",
+        "vocabulary": "kobak",
+        "baseline": "2010-2021",
+        "pi": 0.18348525148446748,
+        "degenerate": false
+      },
+      {
+        "family": "distmle",
+        "vocabulary": "builtin",
+        "baseline": "2013-2021",
+        "pi": 0.25,
+        "degenerate": false
+      },
+      {
+        "family": "distmle",
+        "vocabulary": "builtin",
+        "baseline": "2015-2019",
+        "pi": 0.25,
+        "degenerate": false
+      },
+      {
+        "family": "distmle",
+        "vocabulary": "builtin",
+        "baseline": "2010-2021",
+        "pi": 0.2575,
+        "degenerate": false
+      },
+      {
+        "family": "distmle",
+        "vocabulary": "kobak",
+        "baseline": "2013-2021",
+        "pi": 0.2625,
+        "degenerate": false
+      },
+      {
+        "family": "distmle",
+        "vocabulary": "kobak",
+        "baseline": "2015-2019",
+        "pi": 0.2775,
+        "degenerate": false
+      },
+      {
+        "family": "distmle",
+        "vocabulary": "kobak",
+        "baseline": "2010-2021",
+        "pi": 0.2725,
+        "degenerate": false
+      },
+      {
+        "family": "focal",
+        "vocabulary": "builtin",
+        "baseline": "2013-2021",
+        "pi": 0.24725,
+        "degenerate": false
+      },
+      {
+        "family": "focal",
+        "vocabulary": "builtin",
+        "baseline": "2015-2019",
+        "pi": 0.24725,
+        "degenerate": false
+      },
+      {
+        "family": "focal",
+        "vocabulary": "builtin",
+        "baseline": "2010-2021",
+        "pi": 0.24725,
+        "degenerate": false
+      },
+      {
+        "family": "focal",
+        "vocabulary": "kobak",
+        "baseline": "2013-2021",
+        "pi": 0.99925,
+        "degenerate": true
+      },
+      {
+        "family": "focal",
+        "vocabulary": "kobak",
+        "baseline": "2015-2019",
+        "pi": 0.99925,
+        "degenerate": true
+      },
+      {
+        "family": "focal",
+        "vocabulary": "kobak",
+        "baseline": "2010-2021",
+        "pi": 0.99925,
+        "degenerate": true
+      }
+    ],
+    "attribution": {
+      "family": 0.408,
+      "vocabulary": 0.179,
+      "baseline": 0.0
+    },
+    "attribution_nondegenerate": {
+      "family": 0.369,
+      "vocabulary": 0.077,
+      "baseline": 0.066
+    },
+    "degenerate_cells": [
+      {
+        "family": "focal",
+        "vocabulary": "kobak",
+        "baseline": "2013-2021",
+        "pi": 0.99925
+      },
+      {
+        "family": "focal",
+        "vocabulary": "kobak",
+        "baseline": "2015-2019",
+        "pi": 0.99925
+      },
+      {
+        "family": "focal",
+        "vocabulary": "kobak",
+        "baseline": "2010-2021",
+        "pi": 0.99925
+      }
+    ]
+  },
+  "bias_curves": {
+    "rows": [
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.058375125376128385,
+        "ratio": 4.0822
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0125,
+        "ratio": 0.8741
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.01423961904053373,
+        "ratio": 0.9958
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0764,
+        "ratio": 1.528
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.0425,
+        "ratio": 0.85
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.03495461072341931,
+        "ratio": 0.6991
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.1,
+        "ratio": 1.0
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.0875,
+        "ratio": 0.875
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.0680313817082832,
+        "ratio": 0.6803
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.161,
+        "ratio": 0.644
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.215,
+        "ratio": 0.86
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.1739818574785378,
+        "ratio": 0.6959
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.265,
+        "ratio": 0.53
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.425,
+        "ratio": 0.85
+      },
+      {
+        "model": "mistral",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.36308976529155,
+        "ratio": 0.7262
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.056712996131250894,
+        "ratio": 3.9659
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0025,
+        "ratio": 0.1748
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.01063876969779827,
+        "ratio": 0.744
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0688,
+        "ratio": 1.376
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.015,
+        "ratio": 0.3
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.022971166494699637,
+        "ratio": 0.4594
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.0864,
+        "ratio": 0.864
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.0325,
+        "ratio": 0.325
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.044147448931168516,
+        "ratio": 0.4415
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.128,
+        "ratio": 0.512
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.0975,
+        "ratio": 0.39
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.1136125780652981,
+        "ratio": 0.4545
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.214,
+        "ratio": 0.428
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.2225,
+        "ratio": 0.445
+      },
+      {
+        "model": "mistral",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.2477729301238199,
+        "ratio": 0.4955
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.0555667001003009,
+        "ratio": 3.8858
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0025,
+        "ratio": 0.1748
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.010461071894395511,
+        "ratio": 0.7315
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0617,
+        "ratio": 1.234
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.0125,
+        "ratio": 0.25
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.016905607181710462,
+        "ratio": 0.3381
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.0754,
+        "ratio": 0.754
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.03,
+        "ratio": 0.3
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.035181029313920885,
+        "ratio": 0.3518
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.115,
+        "ratio": 0.46
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.0875,
+        "ratio": 0.35
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.10019053514448509,
+        "ratio": 0.4008
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.171,
+        "ratio": 0.342
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.19,
+        "ratio": 0.38
+      },
+      {
+        "model": "mistral",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.20808550453262203,
+        "ratio": 0.4162
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.061040263648087116,
+        "ratio": 4.2685
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0175,
+        "ratio": 1.2238
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.01975798058359907,
+        "ratio": 1.3817
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0814,
+        "ratio": 1.628
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.07,
+        "ratio": 1.4
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.05667003213663224,
+        "ratio": 1.1334
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.1174,
+        "ratio": 1.174
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.145,
+        "ratio": 1.45
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.11606290671388642,
+        "ratio": 1.1606
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.2045,
+        "ratio": 0.818
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.3475,
+        "ratio": 1.39
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.29442332136014143,
+        "ratio": 1.1777
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.361,
+        "ratio": 0.722
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.655,
+        "ratio": 1.31
+      },
+      {
+        "model": "phi",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.571402460181297,
+        "ratio": 1.1428
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.05376128385155467,
+        "ratio": 3.7595
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0,
+        "ratio": 0.0
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.008928316621100293,
+        "ratio": 0.6244
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0549,
+        "ratio": 1.098
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.005,
+        "ratio": 0.1
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.010947239820141296,
+        "ratio": 0.2189
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.0622,
+        "ratio": 0.622
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.01,
+        "ratio": 0.1
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.013560782055045066,
+        "ratio": 0.1356
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.076,
+        "ratio": 0.304
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.0225,
+        "ratio": 0.09
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.0279054929946968,
+        "ratio": 0.1116
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.112,
+        "ratio": 0.224
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.06,
+        "ratio": 0.12
+      },
+      {
+        "model": "phi",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.08753773799413722,
+        "ratio": 0.1751
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.06072503223957587,
+        "ratio": 4.2465
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0175,
+        "ratio": 1.2238
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.02070061214913101,
+        "ratio": 1.4476
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0813,
+        "ratio": 1.626
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.0625,
+        "ratio": 1.25
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.05773054541128327,
+        "ratio": 1.1546
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.1074,
+        "ratio": 1.074
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.1325,
+        "ratio": 1.325
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.11486645628837484,
+        "ratio": 1.1487
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.1995,
+        "ratio": 0.798
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.34,
+        "ratio": 1.36
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.29963641739879443,
+        "ratio": 1.1985
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.349,
+        "ratio": 0.698
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.6975,
+        "ratio": 1.395
+      },
+      {
+        "model": "phi",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.6330664302329586,
+        "ratio": 1.2661
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.05748674595214214,
+        "ratio": 4.0201
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.005,
+        "ratio": 0.3497
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.011702240173352996,
+        "ratio": 0.8183
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0694,
+        "ratio": 1.388
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.0275,
+        "ratio": 0.55
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.024402978429720067,
+        "ratio": 0.4881
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.09,
+        "ratio": 0.9
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.055,
+        "ratio": 0.55
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.03951570841409601,
+        "ratio": 0.3952
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.14,
+        "ratio": 0.56
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.165,
+        "ratio": 0.66
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.13683438474594506,
+        "ratio": 0.5473
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.237,
+        "ratio": 0.474
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.3575,
+        "ratio": 0.715
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "generate",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.31991235582290717,
+        "ratio": 0.6398
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.05376128385155467,
+        "ratio": 3.7595
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0,
+        "ratio": 0.0
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.00874380609920013,
+        "ratio": 0.6115
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0588,
+        "ratio": 1.176
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.0025,
+        "ratio": 0.05
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.011985089972631835,
+        "ratio": 0.2397
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.0648,
+        "ratio": 0.648
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.0075,
+        "ratio": 0.075
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.014753457148328158,
+        "ratio": 0.1475
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.081,
+        "ratio": 0.324
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.0175,
+        "ratio": 0.07
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.03727541676674756,
+        "ratio": 0.1491
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.11,
+        "ratio": 0.22
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.05,
+        "ratio": 0.1
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "light",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.0802686302405672,
+        "ratio": 0.1605
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "focal",
+        "est_pi": 0.0555667001003009,
+        "ratio": 3.8858
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "distmle",
+        "est_pi": 0.0,
+        "ratio": 0.0
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.01,
+        "true_pi": 0.0143,
+        "family": "excess",
+        "est_pi": 0.009136746776644184,
+        "ratio": 0.6389
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "focal",
+        "est_pi": 0.0648,
+        "ratio": 1.296
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "distmle",
+        "est_pi": 0.005,
+        "ratio": 0.1
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.05,
+        "true_pi": 0.05,
+        "family": "excess",
+        "est_pi": 0.014842858755991553,
+        "ratio": 0.2969
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "focal",
+        "est_pi": 0.0786,
+        "ratio": 0.786
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "distmle",
+        "est_pi": 0.015,
+        "ratio": 0.15
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.1,
+        "true_pi": 0.1,
+        "family": "excess",
+        "est_pi": 0.03475115153815127,
+        "ratio": 0.3475
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "focal",
+        "est_pi": 0.1115,
+        "ratio": 0.446
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "distmle",
+        "est_pi": 0.0525,
+        "ratio": 0.21
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.25,
+        "true_pi": 0.25,
+        "family": "excess",
+        "est_pi": 0.0885133554828351,
+        "ratio": 0.3541
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "focal",
+        "est_pi": 0.171,
+        "ratio": 0.342
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "distmle",
+        "est_pi": 0.1525,
+        "ratio": 0.305
+      },
+      {
+        "model": "qwen2.5",
+        "intensity": "rewrite",
+        "labeled_pi": 0.5,
+        "true_pi": 0.5,
+        "family": "excess",
+        "est_pi": 0.20580906586582348,
+        "ratio": 0.4116
+      }
+    ],
+    "means": [
+      {
+        "intensity": "light",
+        "family": "focal",
+        "pi=0.0143": 0.0547,
+        "pi=0.0500": 0.0608,
+        "pi=0.1000": 0.0711,
+        "pi=0.2500": 0.095,
+        "pi=0.5000": 0.1453
+      },
+      {
+        "intensity": "light",
+        "family": "distmle",
+        "pi=0.0143": 0.0008,
+        "pi=0.0500": 0.0075,
+        "pi=0.1000": 0.0167,
+        "pi=0.2500": 0.0458,
+        "pi=0.5000": 0.1108
+      },
+      {
+        "intensity": "light",
+        "family": "excess",
+        "pi=0.0143": 0.0094,
+        "pi=0.0500": 0.0153,
+        "pi=0.1000": 0.0242,
+        "pi=0.2500": 0.0596,
+        "pi=0.5000": 0.1385
+      },
+      {
+        "intensity": "rewrite",
+        "family": "focal",
+        "pi=0.0143": 0.0573,
+        "pi=0.0500": 0.0693,
+        "pi=0.1000": 0.0871,
+        "pi=0.2500": 0.142,
+        "pi=0.5000": 0.2303
+      },
+      {
+        "intensity": "rewrite",
+        "family": "distmle",
+        "pi=0.0143": 0.0067,
+        "pi=0.0500": 0.0267,
+        "pi=0.1000": 0.0592,
+        "pi=0.2500": 0.16,
+        "pi=0.5000": 0.3467
+      },
+      {
+        "intensity": "rewrite",
+        "family": "excess",
+        "pi=0.0143": 0.0134,
+        "pi=0.0500": 0.0298,
+        "pi=0.1000": 0.0616,
+        "pi=0.2500": 0.1628,
+        "pi=0.5000": 0.349
+      },
+      {
+        "intensity": "generate",
+        "family": "focal",
+        "pi=0.0143": 0.059,
+        "pi=0.0500": 0.0757,
+        "pi=0.1000": 0.1025,
+        "pi=0.2500": 0.1685,
+        "pi=0.5000": 0.2877
+      },
+      {
+        "intensity": "generate",
+        "family": "distmle",
+        "pi=0.0143": 0.0117,
+        "pi=0.0500": 0.0467,
+        "pi=0.1000": 0.0958,
+        "pi=0.2500": 0.2425,
+        "pi=0.5000": 0.4792
+      },
+      {
+        "intensity": "generate",
+        "family": "excess",
+        "pi=0.0143": 0.0152,
+        "pi=0.0500": 0.0387,
+        "pi=0.1000": 0.0745,
+        "pi=0.2500": 0.2017,
+        "pi=0.5000": 0.4181
+      }
+    ],
+    "recovery_by_family": {
+      "light": {
+        "focal": 0.461,
+        "distmle": 0.191,
+        "excess": 0.252
+      },
+      "rewrite": {
+        "focal": 0.633,
+        "distmle": 0.642,
+        "excess": 0.655
+      },
+      "generate": {
+        "focal": 0.758,
+        "distmle": 0.962,
+        "excess": 0.796
+      }
+    },
+    "light_recovery_share": 0.301,
+    "focal_floor_pi": 0.0538,
+    "labeled_to_true_pi": {
+      "0.01": 0.0143,
+      "0.05": 0.05,
+      "0.1": 0.1,
+      "0.25": 0.25,
+      "0.5": 0.5
+    }
+  },
+  "placebo": {
+    "rows": [
+      {
+        "family": "focal",
+        "year": 2016,
+        "pi": 0.05775,
+        "pct": 5.775
+      },
+      {
+        "family": "distmle",
+        "year": 2016,
+        "pi": 0.0075,
+        "pct": 0.75
+      },
+      {
+        "family": "excess",
+        "year": 2016,
+        "pi": 0.014560146265937506,
+        "pct": 1.456
+      },
+      {
+        "family": "focal",
+        "year": 2017,
+        "pi": 0.06425,
+        "pct": 6.425
+      },
+      {
+        "family": "distmle",
+        "year": 2017,
+        "pi": 0.01,
+        "pct": 1.0
+      },
+      {
+        "family": "excess",
+        "year": 2017,
+        "pi": 0.018382822179159777,
+        "pct": 1.838
+      },
+      {
+        "family": "focal",
+        "year": 2018,
+        "pi": 0.06675,
+        "pct": 6.675
+      },
+      {
+        "family": "distmle",
+        "year": 2018,
+        "pi": 0.0,
+        "pct": 0.0
+      },
+      {
+        "family": "excess",
+        "year": 2018,
+        "pi": 0.012012065524744391,
+        "pct": 1.201
+      },
+      {
+        "family": "focal",
+        "year": 2019,
+        "pi": 0.0715,
+        "pct": 7.15
+      },
+      {
+        "family": "distmle",
+        "year": 2019,
+        "pi": 0.005,
+        "pct": 0.5
+      },
+      {
+        "family": "excess",
+        "year": 2019,
+        "pi": 0.012374149913830203,
+        "pct": 1.237
+      }
+    ]
+  },
+  "drift": {
+    "receding_k": 12,
+    "total_m": 34,
+    "receding": [
+      "adeptly",
+      "boasts",
+      "delve",
+      "delved",
+      "delves",
+      "delving",
+      "groundbreaking",
+      "intricacies",
+      "intricate",
+      "noteworthy",
+      "realm",
+      "seamlessly"
+    ],
+    "not_receding": [
+      "commendable",
+      "crucial",
+      "crucially",
+      "elucidate",
+      "elucidates",
+      "fostering",
+      "garnered",
+      "landscape",
+      "leverage",
+      "leveraging",
+      "meticulous",
+      "meticulously",
+      "multifaceted",
+      "notably",
+      "pivotal",
+      "showcases",
+      "showcasing",
+      "surpassing",
+      "tapestry",
+      "underscore",
+      "underscores",
+      "underscoring"
+    ],
+    "rows": [
+      {
+        "word": "adeptly",
+        "2022": "1.253506684951151e-06",
+        "2023": "1.2164887754580688e-06",
+        "2024": "2.3923616676674714e-06",
+        "2025": "0.0",
+        "receding": "True"
+      },
+      {
+        "word": "boasts",
+        "2022": "0.0",
+        "2023": "0.0",
+        "2024": "2.3923616676674714e-06",
+        "2025": "0.0",
+        "receding": "True"
+      },
+      {
+        "word": "commendable",
+        "2022": "0.0",
+        "2023": "1.2164887754580688e-06",
+        "2024": "4.784723335334943e-06",
+        "2025": "3.7663932265184213e-06",
+        "receding": "False"
+      },
+      {
+        "word": "crucial",
+        "2022": "0.00018802600274267262",
+        "2023": "0.00022748340101065887",
+        "2024": "0.00036722751598695686",
+        "2025": "0.0004130477905081869",
+        "receding": "False"
+      },
+      {
+        "word": "crucially",
+        "2022": "5.014026739804604e-06",
+        "2023": "1.3381376530038757e-05",
+        "2024": "1.0765627504503621e-05",
+        "2025": "1.1299179679555265e-05",
+        "receding": "False"
+      },
+      {
+        "word": "delve",
+        "2022": "5.014026739804604e-06",
+        "2023": "6.0824438772903445e-06",
+        "2024": "2.8708340012009657e-05",
+        "2025": "8.788250861876317e-06",
+        "receding": "True"
+      },
+      {
+        "word": "delved",
+        "2022": "0.0",
+        "2023": "2.4329775509161376e-06",
+        "2024": "3.588542501501207e-06",
+        "2025": "1.2554644088394738e-06",
+        "receding": "True"
+      },
+      {
+        "word": "delves",
+        "2022": "0.0",
+        "2023": "2.4329775509161376e-06",
+        "2024": "2.511979751050845e-05",
+        "2025": "1.004371527071579e-05",
+        "receding": "True"
+      },
+      {
+        "word": "delving",
+        "2022": "2.507013369902302e-06",
+        "2023": "1.2164887754580688e-06",
+        "2024": "4.784723335334943e-06",
+        "2025": "0.0",
+        "receding": "True"
+      },
+      {
+        "word": "elucidate",
+        "2022": "3.259117380872992e-05",
+        "2023": "2.068030918278717e-05",
+        "2024": "3.110070167967713e-05",
+        "2025": "3.389753903866579e-05",
+        "receding": "False"
+      },
+      {
+        "word": "elucidates",
+        "2022": "3.7605200548534525e-06",
+        "2023": "1.2164887754580688e-06",
+        "2024": "2.3923616676674714e-06",
+        "2025": "7.5327864530368425e-06",
+        "receding": "False"
+      },
+      {
+        "word": "fostering",
+        "2022": "7.521040109706905e-06",
+        "2023": "1.2164887754580689e-05",
+        "2024": "3.34930633473446e-05",
+        "2025": "5.021857635357895e-05",
+        "receding": "False"
+      },
+      {
+        "word": "garnered",
+        "2022": "6.267533424755754e-06",
+        "2023": "1.7030842856412964e-05",
+        "2024": "7.177085003002414e-06",
+        "2025": "1.6321037314913158e-05",
+        "receding": "False"
+      },
+      {
+        "word": "groundbreaking",
+        "2022": "0.0",
+        "2023": "1.2164887754580688e-06",
+        "2024": "1.0765627504503621e-05",
+        "2025": "7.5327864530368425e-06",
+        "receding": "True"
+      },
+      {
+        "word": "intricacies",
+        "2022": "0.0",
+        "2023": "3.6494663263742064e-06",
+        "2024": "1.4354170006004828e-05",
+        "2025": "6.277322044197369e-06",
+        "receding": "True"
+      },
+      {
+        "word": "intricate",
+        "2022": "8.774546794658055e-06",
+        "2023": "1.3381376530038757e-05",
+        "2024": "7.177085003002414e-05",
+        "2025": "4.394125430938158e-05",
+        "receding": "True"
+      },
+      {
+        "word": "landscape",
+        "2022": "5.6407800822801787e-05",
+        "2023": "4.136061836557434e-05",
+        "2024": "5.861286085785305e-05",
+        "2025": "7.030600689501054e-05",
+        "receding": "False"
+      },
+      {
+        "word": "leverage",
+        "2022": "0.00012159014844026164",
+        "2023": "0.000124081855096723",
+        "2024": "0.00011602954088187235",
+        "2025": "0.00011550272561323159",
+        "receding": "False"
+      },
+      {
+        "word": "leveraging",
+        "2022": "6.89428676723133e-05",
+        "2023": "7.663879285385834e-05",
+        "2024": "0.00019976219925023386",
+        "2025": "0.0002774576343535237",
+        "receding": "False"
+      },
+      {
+        "word": "meticulous",
+        "2022": "3.7605200548534525e-06",
+        "2023": "2.4329775509161376e-06",
+        "2024": "1.0765627504503621e-05",
+        "2025": "1.1299179679555265e-05",
+        "receding": "False"
+      },
+      {
+        "word": "meticulously",
+        "2022": "1.253506684951151e-06",
+        "2023": "0.0",
+        "2024": "1.7942712507506034e-05",
+        "2025": "1.8831966132592107e-05",
+        "receding": "False"
+      },
+      {
+        "word": "multifaceted",
+        "2022": "1.1281560164560358e-05",
+        "2023": "7.298932652748413e-06",
+        "2024": "2.8708340012009657e-05",
+        "2025": "2.8875681403307897e-05",
+        "receding": "False"
+      },
+      {
+        "word": "notably",
+        "2022": "3.760520054853452e-05",
+        "2023": "5.83914612219873e-05",
+        "2024": "0.00014473788089388202",
+        "2025": "0.0001632103731491316",
+        "receding": "False"
+      },
+      {
+        "word": "noteworthy",
+        "2022": "1.253506684951151e-06",
+        "2023": "3.6494663263742064e-06",
+        "2024": "1.5550350839838564e-05",
+        "2025": "7.5327864530368425e-06",
+        "receding": "True"
+      },
+      {
+        "word": "pivotal",
+        "2022": "7.521040109706905e-06",
+        "2023": "2.5546264284619446e-05",
+        "2024": "7.894793503302655e-05",
+        "2025": "7.030600689501054e-05",
+        "receding": "False"
+      },
+      {
+        "word": "realm",
+        "2022": "1.253506684951151e-06",
+        "2023": "3.6494663263742064e-06",
+        "2024": "3.34930633473446e-05",
+        "2025": "1.6321037314913158e-05",
+        "receding": "True"
+      },
+      {
+        "word": "seamlessly",
+        "2022": "8.774546794658055e-06",
+        "2023": "1.0948398979122619e-05",
+        "2024": "3.229688251351086e-05",
+        "2025": "2.259835935911053e-05",
+        "receding": "True"
+      },
+      {
+        "word": "showcases",
+        "2022": "2.507013369902302e-06",
+        "2023": "2.4329775509161376e-06",
+        "2024": "1.0765627504503621e-05",
+        "2025": "1.1299179679555265e-05",
+        "receding": "False"
+      },
+      {
+        "word": "showcasing",
+        "2022": "3.7605200548534525e-06",
+        "2023": "1.2164887754580688e-06",
+        "2024": "2.6315978344342183e-05",
+        "2025": "3.7663932265184214e-05",
+        "receding": "False"
+      },
+      {
+        "word": "surpassing",
+        "2022": "8.774546794658055e-06",
+        "2023": "1.5814354080954896e-05",
+        "2024": "3.827778668267954e-05",
+        "2025": "3.515300344750527e-05",
+        "receding": "False"
+      },
+      {
+        "word": "tapestry",
+        "2022": "0.0",
+        "2023": "0.0",
+        "2024": "0.0",
+        "2025": "0.0",
+        "receding": "False"
+      },
+      {
+        "word": "underscore",
+        "2022": "1.629558690436496e-05",
+        "2023": "9.73191020366455e-06",
+        "2024": "8.732120086986271e-05",
+        "2025": "9.541529507180001e-05",
+        "receding": "False"
+      },
+      {
+        "word": "underscores",
+        "2022": "6.267533424755754e-06",
+        "2023": "1.8247331631871033e-05",
+        "2024": "6.3397584193188e-05",
+        "2025": "0.00010671447475135528",
+        "receding": "False"
+      },
+      {
+        "word": "underscoring",
+        "2022": "5.014026739804604e-06",
+        "2023": "2.4329775509161376e-06",
+        "2024": "4.425869085184822e-05",
+        "2025": "8.16051865745658e-05",
+        "receding": "False"
+      }
+    ]
+  }
+}

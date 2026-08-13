@@ -1,0 +1,3 @@
+# pipeline/ is Python 3.10+ standard library only.
+# The Kaggle GPU kernel (kaggle_kernel/inject_edit_t4.py) additionally needs:
+# torch and transformers -- both preinstalled on Kaggle GPU images.

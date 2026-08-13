@@ -1,0 +1,10 @@
+stratum,family,pi
+all,excess,0.24017204381205848
+all,distmle,0.25
+all,focal,0.24725
+biomed,excess,0.15853446810753036
+biomed,distmle,0.145
+biomed,focal,0.18
+cs,excess,0.353981458109684
+cs,distmle,0.365
+cs,focal,0.3145
