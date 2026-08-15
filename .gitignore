@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 data/corpus/
-data/inject/
+data/inject/mix_*.jsonl
+data/inject/*.log
 data/out/
 *.log
