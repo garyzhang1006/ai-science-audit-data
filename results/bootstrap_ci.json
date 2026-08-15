@@ -1,0 +1,22 @@
+{
+  "reps": 1000,
+  "seed": 20260815,
+  "cohort_n": 4000,
+  "ci95": {
+    "focal": {
+      "lo": 0.235,
+      "hi": 0.2612,
+      "halfwidth_pp": 1.31
+    },
+    "distmle": {
+      "lo": 0.225,
+      "hi": 0.275,
+      "halfwidth_pp": 2.5
+    },
+    "excess": {
+      "lo": 0.2155,
+      "hi": 0.2659,
+      "halfwidth_pp": 2.52
+    }
+  }
+}
