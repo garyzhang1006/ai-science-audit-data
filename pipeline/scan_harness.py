@@ -119,6 +119,12 @@ def run():
         "semicolon_per_100": round(100 * body.count(";") / n, 2),
         "digits_per_100": rate(r"\d"),
     }
+    # Collective style distance to the 13-paper genre corpus (12 abstracts +
+    # one full text), averaged over seven measures. 0 = identical to the genre.
+    genre_profile = {"body_mean_sent": 23.68, "body_sd_sent": 9.74, "we_per_100": 0.99,
+                     "paren_per_100": 1.82, "contrast_per_100": 0.56, "digits_per_100": 12.08}
+    metrics["style_distance"] = round(
+        sum(abs(metrics[k] - v) / v for k, v in genre_profile.items()), 2)
     passed = sum(1 for _, _, ok in subs if ok)
 
     # Rubric. Substance dominates on purpose: prose work cannot move a
@@ -130,8 +136,14 @@ def run():
         ("evidence", 0.25): (8, "4,500 edits, 58,907 abstracts, bootstrap CIs; no frontier-model arm"),
         ("rigor", 0.20): (8, "identification bound stated correctly, placebo + drift measured"),
         # 25% communication, movable by the scans
-        ("clarity", 0.15): (9 if metrics["body_mean_sent"] <= 36 else 7, "sentence rhythm inside genre band"),
-        ("genre fit", 0.10): (9 if passed == 20 else 6, "20/20 mechanical and genre sub-scans"),
+        # clarity and genre fit move continuously with measured distance to the
+        # 13-paper corpus, so the score responds to every prose edit instead of
+        # sitting on a threshold.
+        ("clarity", 0.15): (round(max(5.0, 10.0 - 1.2 * metrics["style_distance"]), 1),
+                            f"style distance {metrics['style_distance']} to genre average"),
+        ("genre fit", 0.10): (round(max(5.0, 10.0 - 1.5 * metrics["style_distance"]), 1)
+                              if passed == 20 else 6.0,
+                              f"{passed}/20 sub-scans, distance {metrics['style_distance']}"),
         # 15% artifact and venue fit
         ("artifact", 0.10): (9, "public repo, harness + corpora + measurements"),
         ("venue fit", 0.05): (9, "answers the CFP's central question directly"),

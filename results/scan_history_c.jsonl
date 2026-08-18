@@ -1,1 +1,8 @@
 {"run": 1, "label": "first appendix+artifact run", "passed": 20, "failures": []}
+{"run": 2, "label": "after shipping batteries", "passed": 20, "failures": []}
+{"run": 3, "label": "after parenthetical pass", "passed": 20, "failures": []}
+{"run": 4, "label": "after contrastive pass", "passed": 20, "failures": []}
+{"run": 5, "label": "post method imitation", "passed": 20, "failures": []}
+{"run": 6, "label": "final", "passed": 20, "failures": []}
+{"run": 7, "label": "post appendix rewrite", "passed": 19, "failures": ["C13 appC/decoding"]}
+{"run": 8, "label": "checker made form-robust", "passed": 20, "failures": []}

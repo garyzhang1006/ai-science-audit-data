@@ -57,7 +57,7 @@ def main():
         ("C12 appC/prompt-generate", "generation prompt matches template",
          "150--250 words" in app and "150" in inject),
         ("C13 appC/decoding", "greedy decoding claim matches kernel",
-         "do_sample=False" in kernel and "greedy" in app),
+         "do_sample=False" in kernel and re.search(r"greedy|greedily", app) is not None),
         ("C14 appC/token-cap", "400-token cap matches kernel constant",
          "MAX_NEW = 400" in kernel and "400-token cap" in app),
         ("C15 appC/quantization", "4-bit claim matches kernel config",
