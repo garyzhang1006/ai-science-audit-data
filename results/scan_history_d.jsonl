@@ -10,3 +10,5 @@
 {"run": 10, "label": "post opening-move", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
 {"run": 11, "label": "post 4.4 rewrite", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
 {"run": 12, "label": "post intensity validation", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 13, "label": "final prose state", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 14, "label": "final state after all rewrites", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
