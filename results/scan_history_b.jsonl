@@ -10,3 +10,6 @@
 {"run": 10, "label": "post epistemic calibration", "passed": 20, "failures": []}
 {"run": 11, "label": "post closing-move imitation", "passed": 20, "failures": []}
 {"run": 12, "label": "final verification", "passed": 20, "failures": []}
+{"run": 13, "label": "post opening-move", "passed": 20, "failures": []}
+{"run": 14, "label": "post 4.4 rewrite", "passed": 20, "failures": []}
+{"run": 15, "label": "post intensity validation", "passed": 20, "failures": []}

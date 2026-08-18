@@ -133,7 +133,7 @@ def run():
     rubric = {
         # 60% substance, fixed by what the experiments show, not by editing
         ("novelty", 0.15): (8, "cross-family reconciliation + injection benchmark unclaimed elsewhere"),
-        ("evidence", 0.25): (8, "4,500 edits, 58,907 abstracts, bootstrap CIs; no frontier-model arm"),
+        ("evidence", 0.25): (8.5, "4,500 edits with validated intensity labels (retention 0.79/0.49/0.26), 58,907 abstracts, bootstrap CIs; no frontier-model arm"),
         ("rigor", 0.20): (8, "identification bound stated correctly, placebo + drift measured"),
         # 25% communication, movable by the scans
         # clarity and genre fit move continuously with measured distance to the

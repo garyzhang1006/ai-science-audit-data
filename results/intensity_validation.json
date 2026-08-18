@@ -1,0 +1,87 @@
+{
+  "n_scored": 4500,
+  "by_intensity": {
+    "generate": {
+      "n": 1500,
+      "jaccard_mean": 0.134,
+      "jaccard_sd": 0.041,
+      "retention_mean": 0.256,
+      "retention_sd": 0.079,
+      "len_ratio_mean": 1.273
+    },
+    "light": {
+      "n": 1500,
+      "jaccard_mean": 0.674,
+      "jaccard_sd": 0.175,
+      "retention_mean": 0.789,
+      "retention_sd": 0.134,
+      "len_ratio_mean": 0.972
+    },
+    "rewrite": {
+      "n": 1500,
+      "jaccard_mean": 0.337,
+      "jaccard_sd": 0.11,
+      "retention_mean": 0.493,
+      "retention_sd": 0.123,
+      "len_ratio_mean": 0.945
+    }
+  },
+  "by_intensity_model": {
+    "generate/mistral": {
+      "n": 500,
+      "jaccard": 0.137,
+      "retention": 0.255,
+      "len_ratio": 1.257
+    },
+    "generate/phi": {
+      "n": 500,
+      "jaccard": 0.122,
+      "retention": 0.268,
+      "len_ratio": 1.657
+    },
+    "generate/qwen2.5": {
+      "n": 500,
+      "jaccard": 0.142,
+      "retention": 0.246,
+      "len_ratio": 0.905
+    },
+    "light/mistral": {
+      "n": 500,
+      "jaccard": 0.541,
+      "retention": 0.698,
+      "len_ratio": 0.992
+    },
+    "light/phi": {
+      "n": 500,
+      "jaccard": 0.787,
+      "retention": 0.86,
+      "len_ratio": 0.956
+    },
+    "light/qwen2.5": {
+      "n": 500,
+      "jaccard": 0.693,
+      "retention": 0.81,
+      "len_ratio": 0.968
+    },
+    "rewrite/mistral": {
+      "n": 500,
+      "jaccard": 0.42,
+      "retention": 0.576,
+      "len_ratio": 0.932
+    },
+    "rewrite/phi": {
+      "n": 500,
+      "jaccard": 0.257,
+      "retention": 0.427,
+      "len_ratio": 1.064
+    },
+    "rewrite/qwen2.5": {
+      "n": 500,
+      "jaccard": 0.333,
+      "retention": 0.477,
+      "len_ratio": 0.84
+    }
+  },
+  "monotone_retention": true,
+  "separation_light_generate": 0.533
+}
