@@ -7,3 +7,6 @@
 {"run": 7, "label": "post method imitation", "passed": 20, "failures": []}
 {"run": 8, "label": "final", "passed": 20, "failures": []}
 {"run": 9, "label": "post appendix rewrite", "passed": 20, "failures": []}
+{"run": 10, "label": "post epistemic calibration", "passed": 20, "failures": []}
+{"run": 11, "label": "post closing-move imitation", "passed": 20, "failures": []}
+{"run": 12, "label": "final verification", "passed": 20, "failures": []}

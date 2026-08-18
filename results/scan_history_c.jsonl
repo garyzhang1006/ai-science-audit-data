@@ -6,3 +6,6 @@
 {"run": 6, "label": "final", "passed": 20, "failures": []}
 {"run": 7, "label": "post appendix rewrite", "passed": 19, "failures": ["C13 appC/decoding"]}
 {"run": 8, "label": "checker made form-robust", "passed": 20, "failures": []}
+{"run": 9, "label": "post epistemic calibration", "passed": 20, "failures": []}
+{"run": 10, "label": "post closing-move imitation", "passed": 20, "failures": []}
+{"run": 11, "label": "final verification", "passed": 20, "failures": []}

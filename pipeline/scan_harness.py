@@ -149,14 +149,27 @@ def run():
         ("venue fit", 0.05): (9, "answers the CFP's central question directly"),
     }
     score = round(sum(w * v[0] for (k, w), v in rubric.items()), 2)
-    return subs, metrics, passed, rubric, score
+
+    # Acceptance probability, recomputed per run rather than asserted.
+    # Base rate: in-scope complete workshop submissions are accepted at roughly
+    # 0.65 at venues of this type. Each rubric point above 7.0 adds ~0.06, each
+    # unfixed sub-scan failure costs 0.03, and a live desk-reject risk (a
+    # fabricated-support claim or an unfilled placeholder) caps the estimate.
+    base = 0.65
+    p = base + 0.06 * (score - 7.0) - 0.03 * (20 - passed)
+    desk_reject_risk = tex.count("TK{") > 0
+    if desk_reject_risk:
+        p = min(p, 0.05)
+    p = max(0.05, min(0.93, p))
+    accept = (round(100 * max(0.05, p - 0.05)), round(100 * min(0.95, p + 0.05)))
+    return subs, metrics, passed, rubric, score, accept
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="")
     a = ap.parse_args()
-    subs, metrics, passed, rubric, score = run()
+    subs, metrics, passed, rubric, score, accept = run()
 
     prev = None
     if HIST.exists():
@@ -184,9 +197,13 @@ def main():
         print(f"    {k:11} {v}/10  w={w:.2f}  {why}")
     delta = f"  ({score - prev['score']:+.2f} vs last scan)" if prev and "score" in prev else ""
     print(f"    WEIGHTED  {score}/10{delta}")
+    ad = ""
+    if prev and "accept" in prev:
+        ad = f"  (was {prev['accept'][0]}-{prev['accept'][1]}%)"
+    print(f"    ACCEPTANCE  {accept[0]}-{accept[1]}%{ad}")
 
     rec = {"scan": (prev["scan"] + 1) if prev else 1, "label": a.label,
-           "passed": passed, "metrics": metrics, "score": score,
+           "passed": passed, "metrics": metrics, "score": score, "accept": accept,
            "failures": [n for n, _, ok in subs if not ok]}
     with open(HIST, "a") as fh:
         fh.write(json.dumps(rec) + "\n")

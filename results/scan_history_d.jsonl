@@ -4,3 +4,6 @@
 {"run": 4, "label": "post method imitation", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
 {"run": 5, "label": "final", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
 {"run": 6, "label": "post appendix rewrite", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 7, "label": "post epistemic calibration", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 8, "label": "post closing-move imitation", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 9, "label": "final verification", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
