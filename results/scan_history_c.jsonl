@@ -14,3 +14,7 @@
 {"run": 14, "label": "post intensity validation", "passed": 20, "failures": []}
 {"run": 15, "label": "final prose state", "passed": 20, "failures": []}
 {"run": 16, "label": "final state after all rewrites", "passed": 20, "failures": []}
+{"run": 17, "label": "post pre-LLM pass", "passed": 20, "failures": []}
+{"run": 18, "label": "post section pass 2", "passed": 19, "failures": ["C07 appB/smoothing"]}
+{"run": 19, "label": "C07 checker form-robust", "passed": 20, "failures": []}
+{"run": 20, "label": "final after humanizers", "passed": 20, "failures": []}

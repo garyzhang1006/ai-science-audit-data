@@ -45,7 +45,7 @@ def main():
         ("C06 appA/per-cell-target", "2,000-per-cell target matches code default",
          "PER_CELL_DEFAULT = 2000" in fetch and "2{,}000 abstracts" in app),
         ("C07 appB/smoothing", "additive smoothing 0.5 claim matches estimators.py",
-         "0.5" in est and "smoothing of 0.5" in app),
+         "0.5" in est and re.search(r"smoothing (of )?0\.5", app) is not None),
         ("C08 appB/grid", "likelihood grid 1/400 claim matches code",
          "400" in est and "1/400" in app),
         ("C09 appB/focal-rule", "presence-threshold description matches estimate_focal",

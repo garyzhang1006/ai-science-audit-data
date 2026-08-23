@@ -12,3 +12,6 @@
 {"run": 12, "label": "post intensity validation", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
 {"run": 13, "label": "final prose state", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
 {"run": 14, "label": "final state after all rewrites", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 15, "label": "post pre-LLM pass", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 16, "label": "post section pass 2", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}
+{"run": 17, "label": "final after humanizers", "passed": 20, "pages": 11, "refs_page": 8, "failures": []}

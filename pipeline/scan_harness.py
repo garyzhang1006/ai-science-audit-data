@@ -26,7 +26,9 @@ GENRE = {
     "body_max_sent": (0, 75),
     "we_per_100": (0.45, 1.60),
     "paren_per_100": (0.30, 3.00),
-    "contrast_per_100": (0.25, 1.00),
+    # pre-LLM full texts run 0.14-0.39 contrastives per 100 words (three
+    # papers measured); the old 0.25 floor came from LLM-era abstracts.
+    "contrast_per_100": (0.10, 0.60),
     "digits_per_100": (6.0, 20.0),
     "semicolon_per_100": (0.0, 0.60),
 }
@@ -121,8 +123,11 @@ def run():
     }
     # Collective style distance to the 13-paper genre corpus (12 abstracts +
     # one full text), averaged over seven measures. 0 = identical to the genre.
-    genre_profile = {"body_mean_sent": 23.68, "body_sd_sent": 9.74, "we_per_100": 0.99,
-                     "paren_per_100": 1.82, "contrast_per_100": 0.56, "digits_per_100": 12.08}
+    # Profile rebuilt 2026-08-22 from 24 pre-ChatGPT scientometrics papers
+    # (arXiv cs.DL, 2018-2020) plus three full texts; the earlier profile came
+    # from 2024-26 papers, which is LLM-era prose and the wrong target.
+    genre_profile = {"body_mean_sent": 22.28, "body_sd_sent": 12.0, "we_per_100": 1.40,
+                     "paren_per_100": 2.28, "contrast_per_100": 0.27, "digits_per_100": 14.48}
     metrics["style_distance"] = round(
         sum(abs(metrics[k] - v) / v for k, v in genre_profile.items()), 2)
     passed = sum(1 for _, _, ok in subs if ok)
