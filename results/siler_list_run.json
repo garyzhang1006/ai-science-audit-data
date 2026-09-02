@@ -1,0 +1,201 @@
+{
+ "list": "siler_focal_228.txt",
+ "list_size": 228,
+ "overlap_with_kobak_900": 148,
+ "by_year": {
+  "2010": {
+   "n": 2413,
+   "flag_rate_min1": 22.54,
+   "flag_rate_min2": 5.14,
+   "flag_rate_min3": 0.95,
+   "mean_hits": 0.288
+  },
+  "2011": {
+   "n": 2578,
+   "flag_rate_min1": 21.57,
+   "flag_rate_min2": 5.08,
+   "flag_rate_min3": 1.59,
+   "mean_hits": 0.288
+  },
+  "2012": {
+   "n": 3218,
+   "flag_rate_min1": 22.44,
+   "flag_rate_min2": 5.03,
+   "flag_rate_min3": 1.09,
+   "mean_hits": 0.29
+  },
+  "2013": {
+   "n": 3330,
+   "flag_rate_min1": 22.1,
+   "flag_rate_min2": 5.32,
+   "flag_rate_min3": 1.17,
+   "mean_hits": 0.291
+  },
+  "2014": {
+   "n": 3544,
+   "flag_rate_min1": 26.66,
+   "flag_rate_min2": 6.77,
+   "flag_rate_min3": 1.95,
+   "mean_hits": 0.363
+  },
+  "2015": {
+   "n": 3824,
+   "flag_rate_min1": 31.12,
+   "flag_rate_min2": 8.53,
+   "flag_rate_min3": 2.17,
+   "mean_hits": 0.427
+  },
+  "2016": {
+   "n": 4000,
+   "flag_rate_min1": 32.88,
+   "flag_rate_min2": 9.93,
+   "flag_rate_min3": 2.65,
+   "mean_hits": 0.464
+  },
+  "2017": {
+   "n": 4000,
+   "flag_rate_min1": 34.1,
+   "flag_rate_min2": 9.6,
+   "flag_rate_min3": 3.05,
+   "mean_hits": 0.478
+  },
+  "2018": {
+   "n": 4000,
+   "flag_rate_min1": 34.45,
+   "flag_rate_min2": 11.05,
+   "flag_rate_min3": 3.9,
+   "mean_hits": 0.512
+  },
+  "2019": {
+   "n": 4000,
+   "flag_rate_min1": 34.8,
+   "flag_rate_min2": 11.35,
+   "flag_rate_min3": 3.98,
+   "mean_hits": 0.519
+  },
+  "2020": {
+   "n": 4000,
+   "flag_rate_min1": 37.73,
+   "flag_rate_min2": 13.62,
+   "flag_rate_min3": 4.92,
+   "mean_hits": 0.593
+  },
+  "2021": {
+   "n": 4000,
+   "flag_rate_min1": 41.85,
+   "flag_rate_min2": 16.32,
+   "flag_rate_min3": 5.78,
+   "mean_hits": 0.672
+  },
+  "2022": {
+   "n": 4000,
+   "flag_rate_min1": 46.02,
+   "flag_rate_min2": 18.75,
+   "flag_rate_min3": 6.55,
+   "mean_hits": 0.759
+  },
+  "2023": {
+   "n": 4000,
+   "flag_rate_min1": 49.52,
+   "flag_rate_min2": 22.45,
+   "flag_rate_min3": 11.25,
+   "mean_hits": 0.929
+  },
+  "2024": {
+   "n": 4000,
+   "flag_rate_min1": 64.6,
+   "flag_rate_min2": 42.33,
+   "flag_rate_min3": 28.02,
+   "mean_hits": 1.863
+  },
+  "2025": {
+   "n": 4000,
+   "flag_rate_min1": 68.97,
+   "flag_rate_min2": 49.38,
+   "flag_rate_min3": 35.73,
+   "mean_hits": 2.251
+  }
+ },
+ "top_words_2024_doc_counts": [
+  [
+   "enhance",
+   299
+  ],
+  [
+   "crucial",
+   292
+  ],
+  [
+   "insights",
+   240
+  ],
+  [
+   "enhancing",
+   199
+  ],
+  [
+   "achieves",
+   180
+  ],
+  [
+   "introduces",
+   170
+  ],
+  [
+   "leveraging",
+   165
+  ],
+  [
+   "offers",
+   159
+  ],
+  [
+   "achieving",
+   152
+  ],
+  [
+   "enabling",
+   146
+  ],
+  [
+   "addressing",
+   139
+  ],
+  [
+   "advancements",
+   137
+  ],
+  [
+   "highlights",
+   132
+  ],
+  [
+   "highlighting",
+   123
+  ],
+  [
+   "offering",
+   122
+  ],
+  [
+   "integrating",
+   121
+  ],
+  [
+   "notably",
+   115
+  ],
+  [
+   "thereby",
+   112
+  ],
+  [
+   "incorporating",
+   106
+  ],
+  [
+   "employs",
+   104
+  ]
+ ]
+}
