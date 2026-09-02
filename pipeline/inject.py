@@ -78,10 +78,18 @@ def make_jobs(n, seed):
 
 def mix(seed):
     rng = random.Random(seed)
+    # The scale ladder lives in its own file so the 4,500 edits from the three
+    # 3.8-7B editors stay separable from the 1.5B and 3B light arms, which run
+    # the same 500 light jobs and exist only to test whether recovery moves with
+    # editor size. Both files feed the same mixing step.
     edits = {}
-    for line in open(INJ / "edits.jsonl"):
-        e = json.loads(line)
-        edits.setdefault((e["model"], e["job_id"].split("_", 1)[1]), []).append(e)
+    for name in ("edits.jsonl", "edits_scale.jsonl"):
+        f = INJ / name
+        if not f.exists():
+            continue
+        for line in open(f):
+            e = json.loads(line)
+            edits.setdefault((e["model"], e["job_id"].split("_", 1)[1]), []).append(e)
     jobs = {j["job_id"]: j for j in map(json.loads, open(INJ / "jobs.jsonl"))}
     used_ids = set(json.loads((INJ / "holdout_ids.json").read_text()))
     human_pool = [d for d in load_corpus_years(2010, 2019) if d["id"] not in used_ids]
@@ -97,7 +105,14 @@ def mix(seed):
             n_edit = len(es)
             n_total = int(n_edit / pi)
             n_human = min(n_total - n_edit, len(human_pool))
-            picked = rng.sample(human_pool, n_human)
+            # Seed per cell rather than drawing from one shared stream. With a
+            # shared rng, adding an editor changed which human documents landed
+            # in every LATER cell, so a robustness arm silently perturbed the
+            # primary mixtures and moved the headline light recovery by 0.003.
+            # Keying the seed to the cell makes each mixture reproduce on its
+            # own, whatever else is in the run.
+            cell_rng = random.Random(f"{seed}|{model}|{intensity}|{pi}")
+            picked = cell_rng.sample(human_pool, n_human)
             out = INJ / f"mix_{model}_{intensity}_{int(pi*100):02d}.jsonl"
             with open(out, "w") as fh:
                 for e in es:

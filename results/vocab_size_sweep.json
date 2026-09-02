@@ -1,0 +1,39 @@
+{
+ "seed": 20260830,
+ "year": 2024,
+ "n_docs": 4000,
+ "list_size": 900,
+ "draws_per_size": 100,
+ "by_size": {
+  "34": {
+   "mean_flag_rate": 42.13,
+   "min": 9.83,
+   "max": 94.73,
+   "draws": 100
+  },
+  "100": {
+   "mean_flag_rate": 78.93,
+   "min": 61.2,
+   "max": 96.55,
+   "draws": 100
+  },
+  "228": {
+   "mean_flag_rate": 95.47,
+   "min": 88.67,
+   "max": 99.15,
+   "draws": 100
+  },
+  "400": {
+   "mean_flag_rate": 99.08,
+   "min": 95.62,
+   "max": 99.85,
+   "draws": 100
+  },
+  "900": {
+   "mean_flag_rate": 99.92,
+   "min": 99.92,
+   "max": 99.92,
+   "draws": 1
+  }
+ }
+}

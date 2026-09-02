@@ -119,7 +119,11 @@ def bias(results):
 
     rows = []
     for m in mixes:
-        _, model, intensity, pi_s = m.stem.split("_")
+        # Split from the right: the leading token is always "mix", the last two
+        # are intensity and pi, and whatever sits between them is the model tag.
+        # A tag containing an underscore used to crash this line.
+        head, intensity, pi_s = m.stem.rsplit("_", 2)
+        model = head.split("_", 1)[1]
         labeled_pi = int(pi_s) / 100
         docs = [json.loads(l) for l in open(m)]
         # The realized prevalence is not always the labeled one: inject.py caps
@@ -142,15 +146,41 @@ def bias(results):
     # Recovery ratios per family: estimated / true, averaged over the grid
     # points at or above 10% true prevalence (below that the ratio is dominated
     # by the estimators' floor rather than by their response to prevalence).
-    def _recovery(intensity, fam=None):
+    # The scale ladder is a robustness arm, not part of the primary corpus. Pooling
+    # its two extra editors into the headline recovery silently moved the light
+    # figure from 0.30 to 0.272 the first time it ran, which would have let a
+    # robustness check redefine the result it was meant to test. The primary
+    # aggregate stays on the three original editors, one per provider.
+    SCALE_MODELS = {"qwen15b", "qwen3b"}
+
+    def _recovery(intensity, fam=None, models=None):
         rs = [r for r in rows if r["intensity"] == intensity and r["true_pi"] >= 0.10
-              and r["est_pi"] == r["est_pi"] and (fam is None or r["family"] == fam)]
+              and r["est_pi"] == r["est_pi"] and (fam is None or r["family"] == fam)
+              and (r["model"] in models if models else r["model"] not in SCALE_MODELS)]
         return round(sum(r["est_pi"] / r["true_pi"] for r in rs) / len(rs), 3) if rs else None
 
     results["light_recovery_share"] = _recovery("light")
     results["recovery_by_family"] = {
         inten: {f: _recovery(inten, f) for f in ("focal", "distmle", "excess")}
         for inten in ("light", "rewrite", "generate")}
+
+    # Scale ladder: the same 500 light jobs through one provider's 1.5B, 3B and
+    # 7B instruction-tuned models, so the contrast isolates editor size from
+    # editor identity.
+    ladder = {}
+    for tag, label in (("qwen15b", "1.5B"), ("qwen3b", "3B"), ("qwen2.5", "7B")):
+        ladder[label] = {"model_tag": tag,
+                         "mean": _recovery("light", None, {tag}),
+                         **{f: _recovery("light", f, {tag})
+                            for f in ("focal", "distmle", "excess")}}
+    means = [v["mean"] for v in ladder.values() if v["mean"] is not None]
+    provider = {m: _recovery("light", None, {m}) for m in ("qwen2.5", "mistral", "phi")}
+    pv = [v for v in provider.values() if v is not None]
+    results["scale_ladder"] = {
+        "by_size": ladder,
+        "range_pp": round(100 * (max(means) - min(means)), 1) if means else None,
+        "provider_range_pp": round(100 * (max(pv) - min(pv)), 1) if pv else None,
+        "provider": provider}
 
 
 def placebo(results):

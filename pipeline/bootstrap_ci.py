@@ -5,6 +5,14 @@ Resamples the 2024 evaluation cohort with replacement (baseline years held
 fixed), recomputing each family's estimate per replicate. Per-document
 sufficient statistics are precomputed once, so 1,000 replicates run in
 seconds. Output: data/out/bootstrap_ci.json.
+
+This module reimplements the three estimators rather than calling estimators.py,
+so it is an independent path to the same numbers. Checked 2026-08-27: on the
+unresampled 4,000-document cohort it returns 0.2402, 0.2500 and 0.2472 for
+excess, distributional MLE and focal, matching estimators.py to four decimals.
+Each family uses its own default baseline here, (2013, 2021) for excess and
+(2015, 2019) for the distributional profile, so the intervals belong to the
+Table 1 readings and not to some other configuration.
 """
 import json, math, random
 from pathlib import Path
@@ -112,6 +120,25 @@ for r in range(REPS):
     if (r + 1) % 200 == 0:
         print(f"rep {r+1}/{REPS}")
 
+# Paired differences. Every replicate above resamples the cohort ONCE and scores
+# all three families on that same resample, so the three estimates move together
+# and their marginal intervals overlap far more than their difference varies.
+# Comparing each marginal half-width against the 1.0-point gap is the overlapping
+# error-bar fallacy; the gap's own bootstrap distribution is the quantity that
+# answers whether the families separate. It costs nothing extra because the
+# replicate-level readings are already stored.
+PAIRS = [("excess", "distmle"), ("excess", "focal"), ("distmle", "focal")]
+diffs = {}
+for a, b in PAIRS:
+    d = sorted(100 * (x - y) for x, y in zip(res[a], res[b]))
+    lo, hi = d[int(.025 * REPS)], d[int(.975 * REPS)]
+    diffs[f"{a}-{b}"] = {
+        "mean_pp": round(sum(d) / len(d), 3),
+        "lo_pp": round(lo, 3), "hi_pp": round(hi, 3),
+        "excludes_zero": bool(lo > 0 or hi < 0),
+    }
+    print(f"paired {a}-{b}: {diffs[f'{a}-{b}']}")
+
 out = {}
 for fam, vals in res.items():
     vals.sort()
@@ -121,5 +148,6 @@ for fam, vals in res.items():
     print(fam, out[fam])
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "bootstrap_ci.json").write_text(json.dumps(
-    {"reps": REPS, "seed": SEED, "cohort_n": n, "ci95": out}, indent=2))
+    {"reps": REPS, "seed": SEED, "cohort_n": n, "ci95": out,
+     "paired_diffs_pp": diffs}, indent=2))
 print("wrote bootstrap_ci.json")

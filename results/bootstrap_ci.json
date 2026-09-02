@@ -18,5 +18,25 @@
       "hi": 0.2659,
       "halfwidth_pp": 2.52
     }
+  },
+  "paired_diffs_pp": {
+    "excess-distmle": {
+      "mean_pp": -0.862,
+      "lo_pp": -1.533,
+      "hi_pp": -0.202,
+      "excludes_zero": true
+    },
+    "excess-focal": {
+      "mean_pp": -0.66,
+      "lo_pp": -2.211,
+      "hi_pp": 0.967,
+      "excludes_zero": false
+    },
+    "distmle-focal": {
+      "mean_pp": 0.202,
+      "lo_pp": -1.4,
+      "hi_pp": 2.025,
+      "excludes_zero": false
+    }
   }
 }

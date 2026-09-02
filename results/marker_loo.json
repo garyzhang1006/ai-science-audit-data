@@ -1,0 +1,284 @@
+{
+ "n_markers": 34,
+ "year": 2024,
+ "full_list": {
+  "excess": 24.02,
+  "distmle": 25.0,
+  "focal": 24.73
+ },
+ "range": {
+  "excess": [
+   21.84,
+   26.45
+  ],
+  "distmle": [
+   22.5,
+   29.0
+  ],
+  "focal": [
+   19.9,
+   24.73
+  ]
+ },
+ "largest_single_marker": {
+  "excess": {
+   "marker": "underscores",
+   "reading": 26.45,
+   "shift_pp": 2.43
+  },
+  "distmle": {
+   "marker": "underscores",
+   "reading": 29.0,
+   "shift_pp": 4.0
+  },
+  "focal": {
+   "marker": "crucial",
+   "reading": 19.9,
+   "shift_pp": 4.82
+  }
+ },
+ "spread_range": [
+  0.74,
+  4.82
+ ],
+ "per_marker": [
+  {
+   "dropped": "adeptly",
+   "excess": 23.96,
+   "distmle": 25.0,
+   "focal": 24.73,
+   "spread": 1.04
+  },
+  {
+   "dropped": "boasts",
+   "excess": 23.97,
+   "distmle": 25.0,
+   "focal": 24.7,
+   "spread": 1.03
+  },
+  {
+   "dropped": "commendable",
+   "excess": 23.93,
+   "distmle": 24.75,
+   "focal": 24.7,
+   "spread": 0.82
+  },
+  {
+   "dropped": "crucial",
+   "excess": 21.84,
+   "distmle": 22.5,
+   "focal": 19.9,
+   "spread": 2.6
+  },
+  {
+   "dropped": "crucially",
+   "excess": 24.0,
+   "distmle": 25.0,
+   "focal": 24.6,
+   "spread": 1.0
+  },
+  {
+   "dropped": "delve",
+   "excess": 23.76,
+   "distmle": 24.5,
+   "focal": 24.5,
+   "spread": 0.74
+  },
+  {
+   "dropped": "delved",
+   "excess": 23.95,
+   "distmle": 24.75,
+   "focal": 24.68,
+   "spread": 0.8
+  },
+  {
+   "dropped": "delves",
+   "excess": 24.64,
+   "distmle": 26.0,
+   "focal": 24.43,
+   "spread": 1.57
+  },
+  {
+   "dropped": "delving",
+   "excess": 23.96,
+   "distmle": 24.75,
+   "focal": 24.7,
+   "spread": 0.79
+  },
+  {
+   "dropped": "elucidate",
+   "excess": 25.9,
+   "distmle": 27.25,
+   "focal": 24.38,
+   "spread": 2.88
+  },
+  {
+   "dropped": "elucidates",
+   "excess": 24.37,
+   "distmle": 25.5,
+   "focal": 24.68,
+   "spread": 1.13
+  },
+  {
+   "dropped": "fostering",
+   "excess": 24.03,
+   "distmle": 25.0,
+   "focal": 24.38,
+   "spread": 0.97
+  },
+  {
+   "dropped": "garnered",
+   "excess": 24.04,
+   "distmle": 25.0,
+   "focal": 24.7,
+   "spread": 0.96
+  },
+  {
+   "dropped": "groundbreaking",
+   "excess": 23.94,
+   "distmle": 24.75,
+   "focal": 24.6,
+   "spread": 0.81
+  },
+  {
+   "dropped": "intricacies",
+   "excess": 24.0,
+   "distmle": 24.75,
+   "focal": 24.65,
+   "spread": 0.75
+  },
+  {
+   "dropped": "intricate",
+   "excess": 24.56,
+   "distmle": 25.75,
+   "focal": 24.15,
+   "spread": 1.6
+  },
+  {
+   "dropped": "landscape",
+   "excess": 24.51,
+   "distmle": 25.0,
+   "focal": 24.15,
+   "spread": 0.85
+  },
+  {
+   "dropped": "leverage",
+   "excess": 24.6,
+   "distmle": 24.75,
+   "focal": 22.93,
+   "spread": 1.82
+  },
+  {
+   "dropped": "leveraging",
+   "excess": 25.07,
+   "distmle": 24.25,
+   "focal": 22.02,
+   "spread": 3.04
+  },
+  {
+   "dropped": "meticulous",
+   "excess": 24.24,
+   "distmle": 25.25,
+   "focal": 24.65,
+   "spread": 1.01
+  },
+  {
+   "dropped": "meticulously",
+   "excess": 24.05,
+   "distmle": 25.0,
+   "focal": 24.7,
+   "spread": 0.95
+  },
+  {
+   "dropped": "multifaceted",
+   "excess": 23.73,
+   "distmle": 24.75,
+   "focal": 24.47,
+   "spread": 1.02
+  },
+  {
+   "dropped": "notably",
+   "excess": 22.11,
+   "distmle": 23.75,
+   "focal": 22.93,
+   "spread": 1.64
+  },
+  {
+   "dropped": "noteworthy",
+   "excess": 23.88,
+   "distmle": 24.75,
+   "focal": 24.52,
+   "spread": 0.87
+  },
+  {
+   "dropped": "pivotal",
+   "excess": 22.9,
+   "distmle": 23.75,
+   "focal": 24.02,
+   "spread": 1.13
+  },
+  {
+   "dropped": "realm",
+   "excess": 23.73,
+   "distmle": 24.75,
+   "focal": 24.47,
+   "spread": 1.02
+  },
+  {
+   "dropped": "seamlessly",
+   "excess": 23.73,
+   "distmle": 24.5,
+   "focal": 24.4,
+   "spread": 0.77
+  },
+  {
+   "dropped": "showcases",
+   "excess": 23.82,
+   "distmle": 24.75,
+   "focal": 24.62,
+   "spread": 0.93
+  },
+  {
+   "dropped": "showcasing",
+   "excess": 24.38,
+   "distmle": 25.5,
+   "focal": 24.6,
+   "spread": 1.12
+  },
+  {
+   "dropped": "surpassing",
+   "excess": 23.34,
+   "distmle": 24.75,
+   "focal": 24.35,
+   "spread": 1.41
+  },
+  {
+   "dropped": "tapestry",
+   "excess": 24.08,
+   "distmle": 25.0,
+   "focal": 24.73,
+   "spread": 0.92
+  },
+  {
+   "dropped": "underscore",
+   "excess": 24.26,
+   "distmle": 25.5,
+   "focal": 23.6,
+   "spread": 1.9
+  },
+  {
+   "dropped": "underscores",
+   "excess": 26.45,
+   "distmle": 29.0,
+   "focal": 24.18,
+   "spread": 4.82
+  },
+  {
+   "dropped": "underscoring",
+   "excess": 23.31,
+   "distmle": 24.0,
+   "focal": 24.3,
+   "spread": 0.99
+  }
+ ]
+}

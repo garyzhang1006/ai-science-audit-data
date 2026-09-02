@@ -36,7 +36,12 @@ def main():
     jobs = {j["job_id"]: j for j in map(json.loads, open(INJ / "jobs.jsonl"))}
     rows = defaultdict(list)
     n_scored = 0
-    for line in open(INJ / "edits.jsonl"):
+    edit_lines = []
+    for name in ("edits.jsonl", "edits_scale.jsonl"):
+        f = INJ / name
+        if f.exists():
+            edit_lines += open(f).readlines()
+    for line in edit_lines:
         e = json.loads(line)
         j = jobs.get(e["job_id"])
         if not j:

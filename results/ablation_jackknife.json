@@ -1,0 +1,32 @@
+{
+  "n_cells": 15,
+  "full": {
+    "family": 0.369,
+    "vocabulary": 0.0769,
+    "baseline": 0.0664,
+    "family_vocab": 0.3526
+  },
+  "jackknife": {
+    "family": {
+      "lo": 0.3283,
+      "hi": 0.4647,
+      "max_shift": 0.0957
+    },
+    "vocabulary": {
+      "lo": 0.0044,
+      "hi": 0.198,
+      "max_shift": 0.1211
+    },
+    "baseline": {
+      "lo": 0.0294,
+      "hi": 0.1515,
+      "max_shift": 0.0851
+    },
+    "family_vocab": {
+      "lo": 0.2126,
+      "hi": 0.7695,
+      "max_shift": 0.4169
+    }
+  },
+  "family_largest_main_effect_in_all_fits": true
+}

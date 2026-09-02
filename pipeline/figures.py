@@ -51,8 +51,16 @@ def fig1():
     print("fig1_attribution.pdf")
 
 
+# The scale ladder runs the same 500 light jobs through a provider's 1.5B and 3B
+# models, and analyze.py keeps it out of every primary aggregate so a robustness
+# arm cannot redefine the result it tests. Figure 2 draws those same aggregates,
+# so it carries the same exclusion.
+SCALE_MODELS = {"qwen15b", "qwen3b"}
+
+
 def fig2():
-    rows = list(csv.DictReader(open(OUT / "bias_curves.csv")))
+    rows = [r for r in csv.DictReader(open(OUT / "bias_curves.csv"))
+            if r["model"] not in SCALE_MODELS]
     for r in rows:
         r["true_pi"], r["est_pi"] = float(r["true_pi"]), float(r["est_pi"])
     intensities = ["light", "rewrite", "generate"]
@@ -111,7 +119,7 @@ def fig3():
     ax.legend(handles=[
         Line2D([], [], color="#d62728", lw=1.4, label="delve family (receding)"),
         Line2D([], [], color="#fb9a99", lw=1.0, label="other receding (12 total)"),
-        Line2D([], [], color="#cccccc", lw=.7, label="still rising (22)")],
+        Line2D([], [], color="#cccccc", lw=.7, label="not receding (22)")],
         loc="lower right", frameon=True, framealpha=0.9, edgecolor="none",
         fontsize=6.5)
     fig.tight_layout()

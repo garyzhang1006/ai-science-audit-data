@@ -24,6 +24,15 @@ pipeline/            the audit harness (Python 3.10+, stdlib only)
                      target prevalence 1/5/10/25/50% from returned edits
   kaggle_roundtrip.py  push edit jobs to a Kaggle T4 kernel and retrieve
                      edits.jsonl (free GPU tier; set your username first)
+  kaggle_scale_roundtrip.py  the same 500 light-copyediting jobs through a
+                     provider's 1.5B and 3B models -> edits_scale.jsonl,
+                     which is the editor-size ladder in the limitations
+  marker_loo.py      drop each of the 34 markers in turn and rescore all
+                     three families, which bounds the Table 1 agreement
+  vocab_size_sweep.py  flag rate against vocabulary length, random subsets
+                     of the 900-word list at five sizes, seed 20260830
+  placebo_ci.py      resample each placebo year, seed 20260830, and report
+                     the endpoint gap and the full-ordering replicate count
   analyze.py         all analyses: spread table, component ablation, bias
                      curves, placebos, marker drift -> data/out/
   oneshot.py         every stage in order, resumable; one command = paper
@@ -75,8 +84,11 @@ job sampling and mixture construction are seeded.
 | `results_fill.json` | every number in the text, keyed by section |
 | `spread.csv` | Table 1: three families x three strata, identical corpus |
 | `ablation.csv` | Fig. 1: component swaps, degenerate cells marked |
-| `bias_curves.csv` | Fig. 2: estimated vs true prevalence per family, model, intensity |
+| `bias_curves.csv` | Fig. 2: estimated vs true prevalence per family, model, intensity. 55 mixtures, being the primary 45 plus the ten-cell scale ladder, which every primary aggregate and Fig. 2 exclude |
 | `placebo.csv` | false-positive floors on guaranteed-human pre-2020 text |
+| `placebo_ci.json` | bootstrap on the placebo climb, endpoint gap and full-ordering count |
+| `vocab_size_sweep.json` | focal flag rate at 34, 100, 228, 400 and 900 vocabulary words |
+| `marker_loo.json` | leave-one-marker-out readings and spreads for all three families |
 | `drift.csv` | Fig. 3: per-marker 2022-2025 trajectories, receding flags |
 | `audit_results.{json,md}` | full machine- and human-readable audit report |
 
