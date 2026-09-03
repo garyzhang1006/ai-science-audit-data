@@ -33,6 +33,12 @@ pipeline/            the audit harness (Python 3.10+, stdlib only)
                      of the 900-word list at five sizes, seed 20260830
   placebo_ci.py      resample each placebo year, seed 20260830, and report
                      the endpoint gap and the full-ordering replicate count
+  inversion.py       fit each family's affine response on the injection grid
+                     and invert it at that family's own 2024 reading, with a
+                     2000-replicate grid bootstrap, seed 20260830
+  splithalf_calibration.py  build the LLM reference profile from one half of
+                     the source abstracts and rescore the held-out half under
+                     both calibrations, which bounds the reference overlap
   analyze.py         all analyses: spread table, component ablation, bias
                      curves, placebos, marker drift -> data/out/
   oneshot.py         every stage in order, resumable; one command = paper

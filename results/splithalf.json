@@ -1,0 +1,10 @@
+{
+ "calib_edits": 750,
+ "eval_edits": 250,
+ "ref_rate_half": 0.004309720411415327,
+ "ref_rate_full": 0.004329793204994569,
+ "excess_recovery": 0.749,
+ "distmle_recovery": 0.946,
+ "excess_full_recovery": 0.746,
+ "distmle_full_recovery": 0.972
+}

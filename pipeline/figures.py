@@ -32,19 +32,54 @@ def fig1():
     inc = RES["ablation_attribution"]
     exc = RES["ablation_attribution_nondegenerate"]
     axes_names = ["family", "vocabulary", "baseline"]
-    fig, ax = plt.subplots(figsize=(3.4, 2.2))
-    x = range(len(axes_names))
+    # The main-effect shares are stored, but the paper also prints the three
+    # two-way interaction shares, so we recompute them here from ablation.csv
+    # rather than cite a figure that shows only half of what the text reports.
+    import csv as _csv
+    import statistics as _stat
+    _abl = [dict(r, pi=float(r["pi"]), deg=r["degenerate"] == "True")
+            for r in _csv.DictReader(open(OUT / "ablation.csv"))]
+
+    def _shares(rows):
+        gv = _stat.pvariance([r["pi"] for r in rows])
+
+        def vshare(keyfn):
+            g = {}
+            for r in rows:
+                g.setdefault(keyfn(r), []).append(r["pi"])
+            return _stat.pvariance([_stat.mean(v) for v in g.values()]) / gv
+
+        m = {a: vshare(lambda r, a=a: r[a]) for a in axes_names}
+        return {
+            "family x vocab": vshare(lambda r: (r["family"], r["vocabulary"]))
+            - m["family"] - m["vocabulary"],
+            "vocab x baseline": vshare(lambda r: (r["vocabulary"], r["baseline"]))
+            - m["vocabulary"] - m["baseline"],
+            "family x baseline": vshare(lambda r: (r["family"], r["baseline"]))
+            - m["family"] - m["baseline"]}
+
+    int_inc = _shares(_abl)
+    int_exc = _shares([r for r in _abl if not r["deg"]])
+    inter_names = list(int_exc)
+    names = axes_names + inter_names
+    inc = dict(inc, **int_inc)
+    exc = dict(exc, **int_exc)
+    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    x = range(len(names))
     w = 0.38
-    ax.bar([i - w / 2 for i in x], [inc[a] for a in axes_names], w,
+    ax.bar([i - w / 2 for i in x], [inc[a] for a in names], w,
            label="saturated cells included", color="#9ecae1")
-    ax.bar([i + w / 2 for i in x], [exc[a] for a in axes_names], w,
+    ax.bar([i + w / 2 for i in x], [exc[a] for a in names], w,
            label="saturated cells excluded", color="#3182bd")
-    for i, a in enumerate(axes_names):
-        ax.text(i - w / 2, inc[a] + .01, f"{inc[a]:.2f}", ha="center", fontsize=7)
-        ax.text(i + w / 2, exc[a] + .01, f"{exc[a]:.2f}", ha="center", fontsize=7)
-    ax.set_xticks(list(x), axes_names)
+    for i, a in enumerate(names):
+        ax.text(i - w / 2, inc[a] + .01, f"{inc[a]:.2f}", ha="center", fontsize=6)
+        ax.text(i + w / 2, exc[a] + .01, f"{exc[a]:.2f}", ha="center", fontsize=6)
+    ax.set_xticks(list(x), ["family", "vocab", "baseline",
+                            "fam$\\times$voc", "voc$\\times$base",
+                            "fam$\\times$base"], fontsize=6.5)
+    ax.axvline(2.5, color="#999999", lw=.6, ls=":")
     ax.set_ylabel("share of configuration variance")
-    ax.set_ylim(0, 0.55)
+    ax.set_ylim(0, 0.85)
     ax.legend(frameon=False, fontsize=7)
     fig.tight_layout()
     fig.savefig(ROOT / "fig1_attribution.pdf")
@@ -117,8 +152,8 @@ def fig3():
     ax.set_ylim(0, 1.05)
     from matplotlib.lines import Line2D
     ax.legend(handles=[
-        Line2D([], [], color="#d62728", lw=1.4, label="delve family (receding)"),
-        Line2D([], [], color="#fb9a99", lw=1.0, label="other receding (12 total)"),
+        Line2D([], [], color="#d62728", lw=1.4, label="delve family (4)"),
+        Line2D([], [], color="#fb9a99", lw=1.0, label="other receding (8)"),
         Line2D([], [], color="#cccccc", lw=.7, label="not receding (22)")],
         loc="lower right", frameon=True, framealpha=0.9, edgecolor="none",
         fontsize=6.5)
