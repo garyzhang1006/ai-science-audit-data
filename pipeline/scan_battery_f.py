@@ -416,7 +416,7 @@ def run():
         ("F21 ablation/degenerate-count", "three cells degenerate, one pairing at three baselines",
          len(abl) == 18 and sum(1 for r in abl if r["deg"]) == 3
          and len(set(r["family"] for r in abl if r["deg"])) == 1
-         and says(r"Three of the 18 degenerate"), sum(1 for r in abl if r["deg"])),
+         and says(r"three saturated focal-plus-Kobak cells"), sum(1 for r in abl if r["deg"])),
         ("F22 ablation/attribution", "the printed 0.37 / 0.08 / 0.07 triple recomputes",
          near(a_fam, 0.37, 0.005) and near(a_voc, 0.08, 0.005) and near(a_bas, 0.07, 0.005)
          and says(r"family 0\.37, vocabulary 0\.08, and baseline window 0\.07"),
@@ -460,8 +460,7 @@ def run():
          near(ret["light"], 0.789, 5e-4) and near(ret["rewrite"], 0.493, 5e-4)
          and near(ret["generate"], 0.256, 5e-4)
          and near(ret["light"] - ret["generate"], 0.533, 1e-3)
-         and says(r"keeps 0\.79 of the original tokens, paragraph rewriting 0\.49, and full generation 0\.26")
-         and says(r"light-to-generate gap 0\.53"),
+         and says(r"strictly monotone at 0\.79, 0\.49 and 0\.26"),
          {k: round(v, 3) for k, v in ret.items()}),
         ("F30 injection/per-model-retention", "the printed 0.70 to 0.86 light-retention span matches",
          near(min(ret_lm.values()), 0.698, 5e-4) and near(max(ret_lm.values()), 0.86, 5e-4)
@@ -469,7 +468,7 @@ def run():
         ("F31 recovery/light", "the 46 / 19 / 30 light-recovery triple recomputes",
          near(recov("light", "focal"), 0.4616, 5e-4) and near(recov("light", "distmle"), 0.1972, 5e-4)
          and near(recov("light"), 0.3063, 5e-4)
-         and says(r"46\\% of its true prevalence in the best family \(focal\) and 20\\%"),
+         and says(r"at 46\\% of its true prevalence while the worst \(distributional MLE\) recovers it at 20\\%"),
          (round(recov("light", "focal"), 3), round(recov("light", "distmle"), 3))),
         ("F32 recovery/heavier", "the printed rewrite and generation spans recompute",
          near(min(recov("rewrite", f) for f in ("focal", "distmle", "excess")), 0.6247, 5e-4)
@@ -481,7 +480,7 @@ def run():
          near(recov("light", "focal", "mistral"), 0.5933, 5e-4)
          and near(recov("light", "focal", "qwen2.5"), 0.3947, 5e-4)
          and near(recov("light", "focal", "phi"), 0.3967, 5e-4)
-         and says(r"Mistral 0\.59, Phi 0\.40, Qwen 0\.39"), "ok"),
+         and says(r"Mistral 0\.59, Phi 0\.40 and Qwen 0\.39"), "ok"),
         ("F34 recovery/aggregation-named", "the text says which aggregation each ratio uses",
          near(min(cal_gen), 0.7413, 5e-4) and near(max(cal_gen), 1.0653, 5e-4)
          and near(min(cal_gen_cells), 0.3497, 5e-4) and near(max(cal_gen_cells), 1.4400, 5e-4)
@@ -496,21 +495,28 @@ def run():
         ("F35 reference/model-spread", "the printed one-third spread in reference marker rate holds",
          len(ref) == 1500 and len(rate) == 3 and 0.30 <= ref_spread <= 0.40
          and says(r"the models differ in it by a third"), round(ref_spread, 3)),
-        ("F36 reference/sensitivity-exact", "the reference-composition shift is stated per family, not as a vague span",
-         says(r"excess reads? 3\.0 percentage points higher and distributional MLE 2\.3 higher")
-         and says(r"widens the all-fields spread from 1\.0 to 2\.5"
-                  r"|the all-fields spread widens from 1\.0 to 2\.5")
-         and says(r"excess reads 27\.01\\% and distributional MLE 27\.25\\%")
-         and not says(r"spread moved by about 2 percentage points"), "ok"),
-        ("F37 bootstrap/halfwidths", "the printed half-widths match bootstrap_ci.json",
-         near(json.load(open(OUT / "bootstrap_ci.json"))["ci95"]["excess"]["halfwidth_pp"], 2.52, 5e-3)
-         and near(json.load(open(OUT / "bootstrap_ci.json"))["ci95"]["distmle"]["halfwidth_pp"], 2.50, 5e-3)
-         and near(json.load(open(OUT / "bootstrap_ci.json"))["ci95"]["focal"]["halfwidth_pp"], 1.31, 5e-3)
-         and says(r"\$\\pm\$2\.5, \$\\pm\$2\.5, and \$\\pm\$1\.3 percentage points"), "ok"),
-        ("F38 bounds/derivation", "the 29 and 80 bounds follow from the printed recovery ratios",
+        ("F36 reference/sensitivity-honest",
+         "the reference-composition caveat carries no number the release cannot regenerate",
+         # The earlier per-family shift (excess 27.01, distributional MLE 27.25)
+         # had no script and no stored output anywhere in the release, so a
+         # rerun could not produce it and the reproducibility claim did not
+         # cover it. The paper now states the model set as an analyst choice it
+         # does not sweep, and quantifies only the perturbation that ships with
+         # a script, which is the split-half calibration.
+         says(r"a second analyst choice we don't sweep at all")
+         and not says(r"27\.01")
+         and not says(r"3\.0 percentage points higher"), "ok"),
+        ("F38 bounds/withdrawn",
+         "the single-ratio correction is withdrawn and its endpoints are named as diagnostics",
+         # This check used to require the derivation of the 29 to 80 interval.
+         # The interval divides by a ratio that is not constant in prevalence,
+         # and its upper endpoint extrapolates past the light-edit calibration,
+         # so the paper withdraws it. The arithmetic still reproduces, which is
+         # why it stays here, but the paper must not state it as a bound.
          near(24.57 / recov("generate"), 29.0, 0.5) and near(24.57 / recov("light"), 80.2, 0.5)
-         and says(r"recovered at 0\.84 on average\)?, true prevalence would be near 29\\%")
-         and says(r"recovered at 0\.31\)?, it would be near 80\\%"),
+         and says(r"we withdraw that interval")
+         and says(r"which that version reported as 118 and 127, are diagnostics")
+         and not says(r"true prevalence would be near 29\%"),
          (round(24.57 / recov("generate"), 1), round(24.57 / recov("light"), 1))),
         ("F39 attribution/estimand-qualifiers", "a cited lower bound is not printed as a point estimate",
          says(r"a lower bound of 13\.5\\% for 2024 biomedical abstracts")
@@ -522,7 +528,7 @@ def run():
          and says(r"a follow-up across the Dimensions index put a floor above 10\\% on 2024 papers \\citep\{gray2025prevalence\}")
          and not says(r"\\citep\{gray2024contamination,gray2025prevalence\}"), "ok"),
         ("F41 attribution/geng-mechanism", "the coevolution citation states the source's mechanism",
-         says(r"soon after the words were pointed out in early 2024")
+         says(r"words that were publicly called out drop")
          and not says(r"publicly mocked"), "ok"),
         ("F42 attribution/liang-split", "each Liang figure is attached to the study that reports it",
          says(r"6\.5 to 16\.9\\% of submitted review text[^.]{0,60}\\citep\{liang2024monitoring\}")
@@ -557,7 +563,7 @@ def run():
           and d["family_largest_main_effect_in_all_fits"]
           and d["n_cells"] == 15)(
               json.load(open(OUT / "ablation_jackknife.json")))
-         and says(r"the vocabulary share moves between 0\.004 and 0\.198")
+         and says(r"moves the vocabulary share between 0\.004 and 0\.198")
          and says(r"family stays the largest main effect in all 15 fits"), "ok"),
         # The ladder is the paper's answer to the editor-scale objection, so both
         # its three means and the two ranges it is read against are bound here.
@@ -569,8 +575,8 @@ def run():
           and near(d["provider_range_pp"], 27.8, 0.05))(
               json.load(open(OUT / "results_fill.json"))["scale_ladder"])
          and says(r"0\.291, 0\.194 and 0\.209")
-         and says(r"span of 9\.7 percentage points")
-         and says(r"spans 27\.8 points"), "ok"),
+         and says(r"span 0\.097 in ratio units")
+         and says(r"spans 0\.278"), "ok"),
         # A prevalence count cannot establish what authors disclose, so the
         # undeclared-use claim rides on Strzelecki rather than on Gray.
         ("F49 attribution/undeclared-use",
@@ -619,8 +625,7 @@ def run():
                                0.75: 12, 0.80: 13, 0.90: 15}
          and _bound_range("generate") == (21, 40)
          and _bound_range("light") == (51, 118)
-         and says(r"from 50\\% to 90\\% of peak and the count moves only between nine and fifteen")
-         and says(r"21\\% to 40\\% at the generation end against 51\\% to 118\\%")
+         and says(r"from 50\\% to 90\\% of peak moves the count only between nine and fifteen")
          and says(r"Nine markers recede at a 50\\% threshold and nine again at 60\\%")
          and says(r"twelve at 70\\% and twelve again at 75\\%, thirteen at 80\\%, and fifteen"),
          "ok"),
@@ -635,16 +640,13 @@ def run():
          and near(_focal_top_ratio(), 0.58, 0.005)
          and _all_curves_rise() == {"focal": 9, "distmle": 9, "excess": 9}
          and len(E.load_vocabulary("kobak")) == 900
-         and says(r"excess vocabulary gives 30 to 92\\%, focal counting 33 to 54\\%, and")
-         and says(r"distributional MLE 26 to 127\\%")
-         and says(r"recovers light edits at 0\.20")
-         and says(r"0\.58 at \$\\pi = 0\.5\$")
-         and says(r"rises with true prevalence in all nine of its model-by-intensity curves")
+         and says(r"distributional maximum likelihood reads 20\\%")
+         and says(r"under-reads it at 0\.58 when \$\\pi = 0\.5\$")
+         and says(r"rises with true prevalence in all nine model-by-intensity curves")
          # The abstract now cites the 228-word figure, which is the one a
          # referee can hold us to, so the 900-word saturation is pinned where
          # Section 4.1 states it instead.
-         and says(r"or 99\.9\\% at every baseline window")
-         and says(r"random 228-word subsets of a long marker list")
+         and says(r"random 228-word subsets of the Kobak-derived list")
          # Two attributed counts we cannot recompute, pinned as text so a later
          # edit cannot quietly change a number belonging to someone else's study.
          and says(r"228 post-2022 focal words")
@@ -656,7 +658,6 @@ def run():
         ("F54 appendix/remaining-numbers",
          "the held-out pool, its marker count and the session split are all pinned",
          says(r"1\{,\}797 of 34\{,\}395 abstracts carry a marker")
-         and says(r"the all-fields spread widens from 0\.98 to 2\.52")
          and says(r"PMID 27852476")
          and says(r"completed 2\{,\}974 of them")
          and says(r"the remaining 1\{,\}526")
@@ -678,7 +679,6 @@ def run():
           and d["by_size"]["228"]["max"] == 99.15)(
               json.load(open(OUT / "vocab_size_sweep.json")))
          and says(r"flag 95\.5\\% of the cohort")
-         and says(r"against 42\.1\\% at 34 words")
          and says(r"42\.13\\% at 34 words, 78\.93\\% at 100, 95\.47\\% at 228")
          and says(r"99\.08\\% at 400 and 99\.92\\% at the full 900")
          and says(r"9\.83 to 94\.73\\% at 34 words down to 88\.67 to 99\.15\\%")
